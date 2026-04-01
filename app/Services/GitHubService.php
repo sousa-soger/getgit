@@ -22,6 +22,11 @@ class GitHubService
         return $client;
     }
 
+    public function getDiff(string $owner, string $repo, string $base, string $head): array
+    {
+        $response = $this->client()->get("{$this->baseUrl}/repos/{$owner}/{$repo}/compare/tags/{$base}...tags/{$head}");
+        return $response->successful() ? $response->json() : [];
+    }
     public function getBranches(string $owner, string $repo): array
     {
         $response = $this->client()->get("{$this->baseUrl}/repos/{$owner}/{$repo}/branches");
